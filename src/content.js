@@ -16,10 +16,29 @@ export const brand = {
 };
 
 export const nav = [
-  { label: 'Domains', target: 'domains' },
-  { label: 'How we deploy', target: 'deploy' },
-  { label: 'Contact', target: 'contact' },
+  { label: 'Business', to: '/business' },
+  { label: 'Company', to: '/company' },
+  { label: 'Case Studies', to: '/case-studies' },
+  {
+    label: 'Products',
+    children: [
+      {
+        label: 'HAS',
+        name: 'Hotel Accountability System',
+        blurb: 'Front desk, face room keys and a ledger nobody can rewrite.',
+        to: '/products/has',
+      },
+      {
+        label: 'GSOMI',
+        name: 'Guard & Security Operations Management Infrastructure',
+        blurb: 'Guards, biometric attendance, access control and alarms in one platform.',
+        to: '/products/gsomi',
+      },
+    ],
+  },
 ];
+
+export const navCta = { label: 'Get in Touch', to: '/contact' };
 
 export const hero = {
   eyebrow: ['Based in Accra', 'Deploying across Ghana'],
@@ -92,9 +111,11 @@ export const howItWorks = {
 export const footer = {
   tagline: ['Automation, IoT, and intelligent security for ', { accent: 'connected operations across Ghana.' }],
   cta: 'Book an operations audit',
-  ctaHref: `${brand.site}/contact`,
+  ctaTo: '/contact',
   rights: `© ${new Date().getFullYear()} ${brand.legal}`,
   privacy: { label: 'Privacy policy', href: `${brand.site}/privacy` },
+  productsPhone: '057 659 4105',
+  office: 'GA 3741486, Suya Street, East-Legon, Accra',
   contacts: [
     { label: brand.email, href: `mailto:${brand.email}` },
     { label: brand.phone, href: brand.phoneHref },

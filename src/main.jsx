@@ -8,5 +8,6 @@ import '@carrot-kpi/switzer-font/500.css';
 import '@carrot-kpi/switzer-font/600.css';
 import '@fontsource/space-mono/400.css';
 import './styles.css';
+import './pages.css';
 
 createRoot(document.getElementById('root')).render(<App />);

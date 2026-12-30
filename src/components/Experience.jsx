@@ -14,7 +14,7 @@ const WINDOWS = [
 
 function useParticles(n = 46) {
   return useMemo(() => {
-    const colors = ['#0052BF', '#0052BF', '#1B6E58', '#040720', '#ffffff'];
+    const colors = ['#0052BF', '#6FA6F2', '#1B6E58', '#F5EFE6', '#F5EFE6'];
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     return Array.from({ length: n }, (_, i) => ({
@@ -116,7 +116,7 @@ export default function Experience() {
 
   return (
     <section className="xp" id="top" ref={sectionRef} data-theme="light">
-      <span className="xp__anchor" id="domains" />
+      
       <div className="xp__sticky">
         <canvas className="xp__canvas" ref={canvasRef} aria-hidden="true" />
 

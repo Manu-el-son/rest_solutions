@@ -1,15 +1,11 @@
 import React from 'react';
-import { footer, nav } from '../content.js';
+import { Link } from 'react-router-dom';
+import { footer, nav, navCta } from '../content.js';
 import { Seg } from '../lib.jsx';
-import { scrollToId } from './Header.jsx';
 import Logo from './Logo.jsx';
 
 export default function Footer() {
-  const go = (id) => (e) => {
-    e.preventDefault();
-    scrollToId(id);
-  };
-  const [domains, deploy] = nav;
+  const links = [...nav.flatMap((n) => (n.children ? n.children.map((c) => ({ label: c.label, to: c.to })) : [n])), navCta];
 
   return (
     <footer className="footer" id="contact" data-theme="dark">
@@ -20,29 +16,28 @@ export default function Footer() {
             <Seg parts={footer.tagline} />
           </p>
         </div>
-        <a className="footer__cta" href={footer.ctaHref} target="_blank" rel="noreferrer">
+        <Link className="footer__cta" to={footer.ctaTo}>
           <i className="dot" />
           <span className="roll" data-text={footer.cta}>
             <span>{footer.cta}</span>
           </span>
-        </a>
+        </Link>
       </div>
+
+      <nav className="footer__links" aria-label="Footer">
+        {links.map((l) => (
+          <Link key={l.to} to={l.to}>
+            {l.label}
+          </Link>
+        ))}
+      </nav>
 
       <ul className="footer__bar">
         <li className="c1">{footer.rights}</li>
-        <li className="c2">
-          <a href={`#${domains.target}`} onClick={go(domains.target)}>
-            {domains.label}
-          </a>
-        </li>
+        <li className="c2">{footer.office}</li>
         <li className="c3">
           <a href={footer.privacy.href} target="_blank" rel="noreferrer">
             {footer.privacy.label}
-          </a>
-        </li>
-        <li className="c4">
-          <a href={`#${deploy.target}`} onClick={go(deploy.target)}>
-            {deploy.label}
           </a>
         </li>
         <li className="c5">

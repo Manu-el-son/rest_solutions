@@ -35,11 +35,15 @@ function makeFace({ back = false } = {}) {
   tex.anisotropy = 8;
 
   const draw = () => {
-    g.fillStyle = NAVY;
+    // Deep Azure face so the slab stands out on the navy page
+    const grad = g.createLinearGradient(0, 0, cw * 0.4, ch);
+    grad.addColorStop(0, '#0a5fd0');
+    grad.addColorStop(1, AZURE);
+    g.fillStyle = grad;
     g.fillRect(0, 0, cw, ch);
 
     // guideline grid
-    g.strokeStyle = 'rgba(245,239,230,0.28)';
+    g.strokeStyle = 'rgba(245,239,230,0.34)';
     g.lineWidth = 2;
     const gx = [cw * 0.12, cw * 0.88];
     const gy = back ? [ch * 0.1, ch * 0.9] : [ch * 0.16, ch * 0.72];
@@ -70,14 +74,14 @@ function makeFace({ back = false } = {}) {
       g.restore();
       g.font = `400 ${cw * 0.034}px "Space Mono", monospace`;
       g.fillText('REST SOLUTIONS', gx[0] + 4, gy[0] - cw * 0.03);
-      g.fillStyle = 'rgba(245,239,230,0.6)';
+      g.fillStyle = 'rgba(245,239,230,0.72)';
       g.fillText('AUTOMATION · IOT · SECURITY', gx[0] + 4, gy[1] + cw * 0.07);
-      g.fillStyle = AZURE;
+      g.fillStyle = NAVY;
       g.fillRect(gx[1] - cw * 0.03, gy[0] - cw * 0.058, cw * 0.03, cw * 0.03);
     } else {
       g.font = `400 ${cw * 0.03}px "Space Mono", monospace`;
       g.fillText('REST OPERATIONS · LIVE', gx[0] + 4, gy[0] - cw * 0.03);
-      g.fillStyle = 'rgba(245,239,230,0.6)';
+      g.fillStyle = 'rgba(245,239,230,0.72)';
       g.fillText('6 SITES · 128 ASSETS', gx[0] + 4, gy[1] + cw * 0.06);
       g.fillStyle = JADE;
       g.beginPath();
@@ -108,7 +112,7 @@ export class Scene {
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(3, 4, 6);
     this.scene.add(key);
-    const rim = new THREE.DirectionalLight(new THREE.Color(AZURE), 3.0);
+    const rim = new THREE.DirectionalLight(new THREE.Color('#9cc3ff'), 2.2);
     rim.position.set(-5, 1, -3);
     this.scene.add(rim);
     const fill = new THREE.DirectionalLight(0xf5efe6, 0.6);
@@ -121,9 +125,9 @@ export class Scene {
 
   _buildSlab() {
     const geo = new RoundedBoxGeometry(W, H, D, 6, 0.045);
-    const side = new THREE.MeshStandardMaterial({ color: '#0e1440', roughness: 0.32, metalness: 0.35 });
+    const side = new THREE.MeshStandardMaterial({ color: '#0a3f9a', roughness: 0.3, metalness: 0.35 });
     const faceMat = (map) =>
-      // unlit, so the face shows the exact brand navy and hands off seamlessly to the navy section
+      // unlit, so the face shows the exact brand azure
       new THREE.MeshBasicMaterial({ map });
     // BoxGeometry face order: +x, -x, +y, -y, +z (front), -z (back)
     const front = makeFace();
@@ -139,13 +143,14 @@ export class Scene {
     sc.width = sc.height = 128;
     const sg = sc.getContext('2d');
     const grd = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
-    grd.addColorStop(0, 'rgba(4,7,32,0.35)');
-    grd.addColorStop(1, 'rgba(4,7,32,0)');
+    // soft azure glow under the slab (a dark shadow would vanish on navy)
+    grd.addColorStop(0, 'rgba(0,82,191,0.55)');
+    grd.addColorStop(1, 'rgba(0,82,191,0)');
     sg.fillStyle = grd;
     sg.fillRect(0, 0, 128, 128);
     this.shadow = new THREE.Mesh(
       new THREE.PlaneGeometry(1.4, 0.35),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
     );
     this.scene.add(this.shadow);
   }
