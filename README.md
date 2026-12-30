@@ -34,7 +34,8 @@ The site uses hash routes (`/#/business`, etc.), so it works on any static host 
 
 | Token | Hex | Used for |
 |---|---|---|
-| Midnight Navy | `#040720` | Page background everywhere |
+| Page background | `#101013` | Site background everywhere (`--surface` in `styles.css`) |
+| Midnight Navy | `#040720` | Text and chips inside the ivory sample screens |
 | Warm Ivory | `#F5EFE6` | Text on navy, sample screens |
 | Char Black | `#1D1E1B` | Window title bars in the illustrations |
 | Deep Azure | `#0052BF` | The slab, buttons, marker cells, data highlights |
